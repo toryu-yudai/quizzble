@@ -36,7 +36,7 @@ São **2.692 perguntas** em português, divididas em 6 temas e 3 níveis de difi
 | Modo | Como funciona |
 | --- | --- |
 | **Multiplayer (tabuleiro)** | 2 a 4 jogadores em tempo real. Lista de salas abertas, sala de espera e tabuleiro **padrão** (casas de cada tema sorteadas a cada partida) ou **customizado** (o anfitrião escolhe quantas casas de cada tema, 30 no total). |
-| **Modo solo** | O mesmo tabuleiro, só para você. Dá para escolher os temas e a dificuldade; o jogo acaba quando você é reprovado e mostra seus acertos. |
+| **Modo solo** | O mesmo tabuleiro, numa sala privada só para você (sem as casas de Sorte e Desafio). O jogo acaba quando você é reprovado e mostra seus acertos. |
 | **Modo Bandeira** | Rodadas rápidas: aparece a bandeira de um dos 196 países e você tem 7 segundos para escolher entre 4 opções. Vale sequência e recorde. |
 | **Modo Artes Visuais** | Uma obra de arte famosa na tela: acerte o artista, o nome da obra ou o movimento artístico em 15 segundos. |
 
