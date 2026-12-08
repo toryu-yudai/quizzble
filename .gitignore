@@ -1,0 +1,17 @@
+# Dependências
+node_modules/
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Cache local de imagens (gerado pelos scripts em tools/; as imagens são baixadas da fonte em tempo de execução)
+tools/cache/
+
+# Logs e arquivos do sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+screens/

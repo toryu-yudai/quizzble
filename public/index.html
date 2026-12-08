@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121830">
+<title>Quizzble</title>
+<meta name="description" content="Novo jogo desafiador de duelos de conhecimento em tabuleiro! Jogue em até 4 players. by Aizon">
+<meta name="apple-mobile-web-app-title" content="Quizzble">
+<meta name="application-name" content="Quizzble">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quizzble.onrender.com/">
+<meta property="og:title" content="Quizzble">
+<meta property="og:description" content="Novo jogo desafiador de duelos de conhecimento em tabuleiro! Jogue em até 4 players. by Aizon">
+<meta property="og:image" content="https://quizzble.onrender.com/img/quizzble-512.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quizzble">
+<meta name="twitter:description" content="Novo jogo desafiador de duelos de conhecimento em tabuleiro! Jogue em até 4 players. by Aizon">
+<meta name="twitter:image" content="https://quizzble.onrender.com/img/quizzble-512.png">
+<link rel="icon" href="img/quizzble-32.png?v=13" type="image/png" sizes="32x32">
+<link rel="icon" href="img/quizzble-192.png?v=13" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/quizzble-apple-180.png?v=13">
+<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="preconnect" href="https://flagcdn.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@400..800&family=Nunito:wght@500..900&display=swap">
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+<div id="app">
+
+<!-- TELA INICIAL -->
+<section id="tela-inicio" class="tela ativa">
+  <p class="versiculo">“Conhecereis a verdade e ela vos libertará.”</p>
+  <div class="inicio-centro">
+    <div class="logo-wrap" aria-hidden="true">
+      <img class="logo-labirinto" src="img/quizzble-512.png?v=13" alt="">
+    </div>
+    <h1 class="titulo">Quizzble</h1>
+    <p class="subtitulo" id="subtitulo">Química · História · Ciências · Geografia</p>
+    <p class="rotulo-perso">Escolha seu personagem</p>
+    <div id="escolha-perso" class="escolha-perso"></div>
+    <button id="btn-comecar" class="btn grande">Começar</button>
+    <div class="modos-rapidos">
+      <button id="btn-modo-bandeira" class="btn grande modo-bandeira" type="button">Modo Bandeira</button>
+      <button id="btn-modo-artes" class="btn grande modo-artes" type="button">Modo Artes Visuais</button>
+    </div>
+  </div>
+  <footer class="creditos">
+    <div>criado por Aizon</div>
+    <div>Instagram <a href="https://instagram.com/aizon.me" target="_blank" rel="noopener">@aizon.me</a> · <a href="mailto:pbfawn.project@gmail.com">pbfawn.project@gmail.com</a></div>
+    <div>WhatsApp e Pix para doação: <span class="copiavel" data-copiar="19998868300">19998868300</span></div>
+  </footer>
+</section>
+
+<!-- MENU -->
+<section id="tela-menu" class="tela">
+  <header class="topo"><button class="btn-voltar" data-ir="inicio" aria-label="Voltar">‹</button><h2>Menu</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="cartao menu-cartao">
+    <label for="nome" class="rotulo">Seu nome</label>
+    <input id="nome" maxlength="16" autocomplete="nickname" placeholder="Como quer ser chamado?">
+    <button id="btn-solo" class="btn grande">Modo solo</button>
+    <button id="btn-multi" class="btn grande secundario">Multiplayer</button>
+    <p class="dica">No solo você digita a resposta (ou pede alternativas). No multiplayer, até 4 jogadores disputam no tabuleiro.</p>
+  </div>
+</section>
+
+<!-- SOLO: CONFIGURAÇÃO -->
+<section id="tela-solo-config" class="tela">
+  <header class="topo"><button class="btn-voltar" data-ir="menu" aria-label="Voltar">‹</button><h2>Modo solo</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="cartao">
+    <p class="rotulo">Escolha os temas</p>
+    <div id="solo-temas" class="grade-temas"></div>
+    <p class="rotulo">Dificuldade</p>
+    <div id="solo-difs" class="grade-difs">
+      <button class="chip-dif ativo" data-dif="0">Todas</button>
+      <button class="chip-dif" data-dif="1">Fácil</button>
+      <button class="chip-dif" data-dif="2">Médio</button>
+      <button class="chip-dif" data-dif="3">Difícil</button>
+    </div>
+    <p id="solo-total" class="dica"></p>
+    <button id="btn-solo-jogar" class="btn grande">Jogar</button>
+  </div>
+</section>
+
+<!-- SOLO: JOGO -->
+<section id="tela-solo" class="tela">
+  <header class="topo"><button class="btn-voltar" data-ir="solo-config" aria-label="Voltar">‹</button><h2>Modo solo</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="placar" id="solo-placar"></div>
+  <div class="cartao flash" id="solo-cartao">
+    <div class="flash-topo"><span id="solo-tema" class="chip-tema"></span></div>
+    <p id="solo-pergunta" class="pergunta"></p>
+    <form id="solo-form" class="resposta-linha" autocomplete="off">
+      <input id="solo-input" placeholder="Digite sua resposta" autocapitalize="off" spellcheck="false">
+      <button class="btn" type="submit">Responder</button>
+    </form>
+    <div id="solo-opcoes" class="opcoes"></div>
+    <div id="solo-feedback" class="feedback"></div>
+    <div class="linha-botoes">
+      <button id="btn-alternativas" class="btn secundario">Ver alternativas</button>
+      <button id="btn-proxima" class="btn">Próxima</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="tela-lobby" class="tela">
+  <header class="topo"><button class="btn-voltar" data-ir="menu" aria-label="Voltar">‹</button><h2>Salas</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="cartao">
+    <form id="form-criar" class="resposta-linha">
+      <input id="nome-sala" maxlength="28" placeholder="Nome da sala">
+      <button class="btn" type="submit">Criar sala</button>
+    </form>
+    <p class="rotulo">Salas abertas</p>
+    <ul id="lista-salas" class="lista-salas"></ul>
+    <p id="status-conexao" class="dica"></p>
+  </div>
+</section>
+
+<!-- SALA DE ESPERA -->
+<section id="tela-espera" class="tela">
+  <header class="topo"><button class="btn-voltar" id="btn-sair-espera" aria-label="Sair">‹</button><h2 id="espera-nome">Sala</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="cartao">
+    <p class="rotulo">Jogadores <span id="espera-n"></span></p>
+    <ul id="espera-jogadores" class="espera-jogadores"></ul>
+    <div id="espera-config" class="espera-config">
+      <p class="rotulo">Tabuleiro</p>
+      <div class="modo-tab"><button id="cfg-padrao" class="chip-dif" type="button">Padrão (sorteado)</button><button id="cfg-custom" class="chip-dif" type="button">Customizado</button></div>
+      <div id="cfg-temas" class="cfg-temas oculto"></div>
+      <p id="cfg-total" class="dica"></p>
+    </div>
+    <button id="btn-iniciar" class="btn grande">Iniciar partida</button>
+    <p id="espera-dica" class="dica"></p>
+  </div>
+</section>
+
+<!-- JOGO MULTIPLAYER -->
+<section id="tela-jogo" class="tela">
+  <header class="topo topo-jogo"><button class="btn-voltar" id="btn-sair-jogo" aria-label="Sair">‹</button><h2 id="jogo-nome"></h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="jogo-layout">
+    <div id="painel-jogadores" class="painel-jogadores"></div>
+    <div class="tabuleiro-wrap">
+      <div id="tabuleiro" class="tabuleiro">
+        <div class="centro">
+          <div id="vez-texto" class="vez-texto"></div>
+          <div id="dado" class="dado" aria-label="dado"></div>
+          <button id="btn-rolar" class="btn">Rolar dado</button>
+          <div id="direcao" class="direcao oculto"><button id="btn-tras" class="btn secundario">◀ Voltar</button><button id="btn-frente" class="btn">Avançar ▶</button></div>
+          <div id="prazo-rolar" class="prazo-mini"></div>
+          <div id="aviso" class="aviso"></div>
+          <div class="legenda" id="legenda"></div>
+        </div>
+      </div>
+    </div>
+    <ul id="log" class="log"></ul>
+  </div>
+  <div id="faixa-espectador" class="faixa-espectador oculto">Você foi reprovado — agora está assistindo como espectador.</div>
+
+  <div id="modal-pergunta" class="modal oculto">
+    <div class="modal-caixa">
+      <div id="mp-banner" class="banner-desafio oculto"><span>⚔️ DESAFIO! ⚔️</span></div>
+      <div class="flash-topo"><span id="mp-tipo" class="chip-tipo"></span><span id="mp-tema" class="chip-tema"></span></div>
+      <div class="barra-tempo"><div id="mp-barra"></div></div>
+      <p id="mp-quem" class="quem"></p>
+      <p id="mp-texto" class="pergunta"></p>
+      <div id="mp-opcoes" class="opcoes"></div>
+      <form id="mp-form" class="resposta-linha oculto" autocomplete="off">
+        <input id="mp-input" placeholder="Digite a resposta" autocapitalize="off" spellcheck="false" maxlength="80">
+        <button class="btn" type="submit">Responder</button>
+      </form>
+      <p id="mp-resultado" class="feedback"></p>
+    </div>
+  </div>
+
+  <div id="modal-cartas" class="modal oculto">
+    <div class="modal-caixa">
+      <p class="titulo-cartas">Última chance!</p>
+      <p id="mc-texto" class="quem"></p>
+      <div class="barra-tempo"><div id="mc-barra"></div></div>
+      <div id="mc-cartas" class="cartas"></div>
+      <p id="mc-resultado" class="feedback"></p>
+    </div>
+  </div>
+
+  <div id="modal-escolha" class="modal oculto">
+    <div class="modal-caixa">
+      <p class="titulo-cartas">⚔️ Desafio vencido!</p>
+      <p id="me-texto" class="quem"></p>
+      <div class="barra-tempo"><div id="me-barra"></div></div>
+      <div id="me-botoes" class="escolhas"></div>
+    </div>
+  </div>
+
+  <div id="modal-sorte" class="modal oculto">
+    <div class="modal-caixa">
+      <p class="titulo-cartas">❓ Sorte</p>
+      <p id="ms-texto" class="quem"></p>
+      <div class="barra-tempo"><div id="ms-barra"></div></div>
+      <div id="ms-cartas" class="cartas sorte"></div>
+      <div id="ms-alvos" class="escolhas"></div>
+      <p id="ms-resultado" class="feedback"></p>
+    </div>
+  </div>
+
+  <div id="modal-fim" class="modal oculto">
+    <div class="modal-caixa fim">
+      <div id="mf-vencedor"></div>
+      <p id="mf-texto" class="pergunta"></p>
+      <ul id="mf-lista" class="espera-jogadores"></ul>
+      <div class="linha-botoes">
+        <button id="btn-revanche" class="btn">Jogar de novo</button>
+        <button id="btn-voltar-lobby" class="btn secundario">Voltar às salas</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MODO RÁPIDO: LOBBY -->
+<section id="tela-rapido-lobby" class="tela">
+  <header class="topo"><button class="btn-voltar" id="btn-rapido-voltar-inicio" aria-label="Voltar">‹</button><h2 id="rapido-lobby-titulo">Modo</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="cartao">
+    <label for="rapido-nome" class="rotulo">Seu nome</label>
+    <input id="rapido-nome" maxlength="16" autocomplete="nickname" placeholder="Como quer ser chamado?">
+    <button id="btn-rapido-solo" class="btn grande">Jogar solo</button>
+    <form id="form-rapido-criar" class="resposta-linha">
+      <input id="rapido-nome-sala" maxlength="28" placeholder="Nome da sala">
+      <button class="btn" type="submit">Criar sala</button>
+    </form>
+    <form id="form-rapido-entrar" class="resposta-linha">
+      <input id="rapido-codigo" maxlength="8" placeholder="Código da sala" autocapitalize="off" spellcheck="false">
+      <button class="btn secundario" type="submit">Entrar</button>
+    </form>
+    <p class="rotulo">Salas abertas</p>
+    <ul id="lista-rapido" class="lista-salas"></ul>
+    <p class="dica">Crie uma sala e compartilhe o código. Se começar sozinho, joga no modo solo. Em grupo, todos respondem juntos: um erro ou o tempo esgotado zera a sequência de todo mundo.</p>
+  </div>
+</section>
+
+<!-- MODO RÁPIDO: ESPERA -->
+<section id="tela-rapido-espera" class="tela">
+  <header class="topo"><button class="btn-voltar" id="btn-rapido-sair-espera" aria-label="Sair">‹</button><h2 id="rapido-espera-nome">Sala</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="cartao">
+    <p class="rotulo">Código da sala</p>
+    <div class="codigo-sala">
+      <span id="rapido-codigo-exibe" class="codigo-grande"></span>
+      <button id="btn-rapido-copiar" class="btn secundario" type="button">Copiar</button>
+    </div>
+    <p id="rapido-link" class="dica copiavel"></p>
+    <p class="rotulo">Jogadores <span id="rapido-espera-n"></span></p>
+    <ul id="rapido-espera-jogadores" class="espera-jogadores"></ul>
+    <button id="btn-rapido-iniciar" class="btn grande">Iniciar</button>
+    <p id="rapido-espera-dica" class="dica">Quem criou a sala pode começar agora (solo) ou esperar alguém entrar.</p>
+  </div>
+</section>
+
+<!-- MODO RÁPIDO: JOGO -->
+<section id="tela-rapido-jogo" class="tela">
+  <header class="topo"><button class="btn-voltar" id="btn-rapido-sair-jogo" aria-label="Sair">‹</button><h2 id="rapido-jogo-titulo">Modo</h2><button class="btn-som" aria-label="Som">🔊</button></header>
+  <div class="placar" id="rapido-placar"></div>
+  <div class="cartao flash" id="rapido-cartao">
+    <div class="barra-tempo"><div id="rapido-barra"></div></div>
+    <p id="rapido-pergunta" class="pergunta"></p>
+    <div id="rapido-opcoes" class="opcoes"></div>
+    <p id="rapido-feedback" class="feedback"></p>
+    <ul id="rapido-jogadores" class="espera-jogadores rapido-jog-mini"></ul>
+  </div>
+  <div id="rapido-fim" class="modal oculto">
+    <div class="modal-caixa fim">
+      <p id="rapido-fim-titulo" class="titulo-cartas">Acabou!</p>
+      <p id="rapido-fim-texto" class="pergunta"></p>
+      <p id="rapido-fim-resposta" class="dica"></p>
+      <div class="linha-botoes">
+        <button id="btn-rapido-de-novo" class="btn">Jogar de novo</button>
+        <button id="btn-rapido-voltar" class="btn secundario">Sair</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+</div>
+<script src="shared/q_elementos.js?v=8"></script>
+<script src="shared/q_historia.js?v=8"></script>
+<script src="shared/q_datas.js?v=8"></script>
+<script src="shared/q_ciencias.js?v=8"></script>
+<script src="shared/q_geografia.js?v=8"></script>
+<script src="shared/q_gerais.js?v=8"></script>
+<script src="shared/q_imagens.js?v=9"></script>
+<script src="shared/q_visuals.js?v=11"></script>
+<script src="shared/modos_rapidos.js?v=15"></script>
+<script src="shared/bank.js?v=15"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="config.js?v=8"></script>
+<script src="personagens.js?v=12"></script>
+<script src="app.js?v=15"></script>
+</body>
+</html>

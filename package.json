@@ -1,0 +1,32 @@
+{
+  "name": "quizzble",
+  "version": "1.0.0",
+  "description": "Quizzble — jogo de duelos de conhecimento em tabuleiro, multiplayer em tempo real para até 4 jogadores.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:multi": "node test/multi_bots.js",
+    "test:rapido": "node test/quick_t149.js",
+    "test:browser": "node test/browser.js"
+  },
+  "keywords": [
+    "quiz",
+    "multiplayer",
+    "socket-io",
+    "nodejs",
+    "game",
+    "pt-br",
+    "tabuleiro"
+  ],
+  "author": "Tōryū",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "socket.io-client": "^4.8.4"
+  }
+}
