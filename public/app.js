@@ -102,7 +102,9 @@
   function temaInfo(k) { return TEMAS[k] || { nome: k, curto: k, cor: "#e8e0d4", escuro: "#6b5d4f" }; }
   function chipTema(tema) { var t = temaInfo(tema); return '<span class="chip-tema" style="background:' + corTema(tema) + ';color:#fff">' + (ICONES[tema] || "") + esc(t.curto) + "</span>"; }
   $("#subtitulo").textContent = Object.keys(TEMAS).map(function (k) { return TEMAS[k].curto; }).join(" · ");
-  function formataPergunta(q) { return (q.img ? '<span class="q-img-wrap"><img class="q-img' + (/bandeira-/.test(q.img) ? " bandeira" : "") + '" src="' + esc(q.img) + '" alt=""></span>' : "") + formataTexto(q); }
+  // imagens "v/..." ficam no servidor: no site estático precisam do endereço completo dele
+  function urlImg(s) { var S = (window.LAB_SERVIDOR || "").replace(/\/+$/, ""); return S && /^\/?v\//.test(s) ? S + "/" + s.replace(/^\//, "") : s; }
+  function formataPergunta(q) { return (q.img ? '<span class="q-img-wrap"><img class="q-img' + (/bandeira-/.test(q.img) ? " bandeira" : "") + '" src="' + esc(urlImg(q.img)) + '" alt=""></span>' : "") + formataTexto(q); }
   function formataTexto(q) {
     if (q.tema === "quimica" && q.destaque) return "Qual é o símbolo químico do elemento <b>" + esc(q.destaque) + "</b>?";
     if (q.data) { var tipo = (q.texto || q.pergunta).split(" — ").pop(); return "<b>" + esc(q.data) + "</b> · " + esc(q.local) + "<br>" + esc(tipo); }
@@ -183,6 +185,8 @@
   // ---------- Multiplayer ----------
   var sock = null, eu = null, sala = null, anterior = null, desloc = 0, posVisivel = {}, animPassos = null;
   function conecta(cb) {
+    // servidor gratuito ainda acordando (tela de espera aberta): espera ele responder antes de abrir o socket
+    if (window.LAB_ACORDADO && !window.LAB_ACORDADO.ok) { window.LAB_ACORDADO.quando(function () { conecta(cb); }); return; }
     if (sock) { if (sock.connected) cb && cb(); else sock.once("connect", function () { cb && cb(); }); return; }
     sock = io(window.LAB_SERVIDOR || undefined, { transports: ["websocket", "polling"] });
     window.__lab = { sock: function () { return sock; }, sala: function () { return sala; }, eu: function () { return eu; } };
@@ -761,7 +765,7 @@
     var chave = (q.img || "") + "|" + (q.texto || "") + "|" + (r.fase || "") + "|" + (r.streak || 0);
     if (ultimaChaveRapido !== chave) {
       ultimaChaveRapido = chave;
-      var htmlImg = q.img ? '<span class="q-img-wrap"><img class="q-img' + (q.bandeira ? " bandeira" : "") + '" src="' + esc(q.img) + '" alt=""></span>' : "";
+      var htmlImg = q.img ? '<span class="q-img-wrap"><img class="q-img' + (q.bandeira ? " bandeira" : "") + '" src="' + esc(urlImg(q.img)) + '" alt=""></span>' : "";
       $("#rapido-pergunta").innerHTML = htmlImg + esc(q.texto || "");
       var box = $("#rapido-opcoes"); box.innerHTML = "";
       (q.opcoes || []).forEach(function (op, i) {

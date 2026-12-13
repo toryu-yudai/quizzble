@@ -19,6 +19,13 @@ const perso = (v) => (Number.isInteger(v) && v >= 0 && v < 4 ? v : 0);
 const SORTE = ["vida", "cerebro", "dobro", "bloqueio", "caveira"];
 
 const app = express();
+// Sites estáticos (tela de espera em português) que podem falar com este servidor; CORS_ORIGIN adiciona outros, separados por vírgula
+const ORIGENS = (process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean) : []).concat(["https://quizzble-jogo.onrender.com", "https://quizzble-biblico-jogo.onrender.com"]);
+app.use((req, res, next) => {
+  const o = req.headers.origin;
+  if (o && ORIGENS.includes(o)) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
+  next();
+});
 // Sem cache longo: depois de cada publicação o navegador precisa pegar banco/app novos juntos
 // (um bank.js antigo com um servidor novo quebrava o tabuleiro e as perguntas).
 app.use(express.static(path.join(__dirname, "public"), { maxAge: 0, etag: true, setHeaders: (res) => res.setHeader("Cache-Control", "no-cache") }));
@@ -56,8 +63,8 @@ async function aqueceImagens() { // pré-carrega tudo em segundo plano, devagar
 }
 app.get("/saude", (req, res) => res.json({ ok: true, salas: salas.size }));
 const server = http.createServer(app);
-// CORS só é necessário se o site estático ficar em outro domínio (ex.: CORS_ORIGIN="https://labirinto.vercel.app")
-const io = new Server(server, { cors: { origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : false } });
+// CORS: liberado só para os sites estáticos listados em ORIGENS (acima)
+const io = new Server(server, { cors: { origin: ORIGENS } });
 
 const rnd = (n) => crypto.randomInt(n);
 const rng = () => crypto.randomInt(1 << 30) / (1 << 30);

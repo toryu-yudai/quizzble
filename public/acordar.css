@@ -1,0 +1,31 @@
+/* Tela de espera (usa as cores do jogo definidas em style.css) */
+html.ac-ativo, html.ac-ativo body { overflow: hidden; }
+#acordando { position: fixed; inset: 0; z-index: 99999; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; justify-content: center; padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom)); color: #fff; font-family: "Outfit", "Nunito", system-ui, sans-serif; text-align: center;
+  background: radial-gradient(ellipse at 10% -10%, var(--ac-brilho1, rgba(255,122,0,.28)) 0, transparent 50%), radial-gradient(ellipse at 110% 110%, var(--ac-brilho2, rgba(255,90,0,.22)) 0, transparent 55%), linear-gradient(165deg, #1a2140 0%, #121830 55%, #0b0f1e 100%); animation: ac-entra .25s ease-out; }
+#acordando.ac-saindo { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+@keyframes ac-entra { from { opacity: 0; } to { opacity: 1; } }
+#acordando .oculto { display: none !important; }
+.ac-miolo { width: 100%; max-width: 460px; margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ac-logo { width: 96px; height: 96px; filter: drop-shadow(0 0 22px var(--laranja)); animation: ac-flutua 3s ease-in-out infinite; }
+@keyframes ac-flutua { 50% { transform: translateY(-7px) rotate(-3deg); } }
+.ac-titulo { margin: 4px 0 0; font-family: var(--titulo, "Righteous", system-ui, sans-serif); font-weight: 400; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.2; }
+.ac-cafe { display: block; margin-top: 6px; font-size: .72em; color: var(--laranja3, #ffb347); }
+.ac-barra { width: 100%; max-width: 320px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+.ac-barra i { display: block; height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg, var(--laranja2), var(--laranja3)); animation: ac-corre 1.4s ease-in-out infinite; }
+@keyframes ac-corre { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+.ac-tempo { margin: 0; font-weight: 700; font-size: 14px; opacity: .9; }
+.ac-explica { margin: 0; font-size: 14px; line-height: 1.45; opacity: .8; max-width: 380px; }
+.ac-demora { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+.ac-demora p { margin: 0 0 10px; }
+.ac-btn { border: 0; border-radius: 14px; padding: 10px 18px; font: inherit; font-weight: 800; color: #fff; background: linear-gradient(180deg, var(--laranja2), var(--laranja)); cursor: pointer; min-height: 44px; }
+.ac-card { display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: 8px; padding: 16px; border-radius: 20px; text-decoration: none; color: #fff; text-align: left; background: rgba(255,255,255,.08); border: 2px solid var(--laranja2); box-shadow: 0 0 0 4px rgba(255,255,255,.04), 0 10px 28px rgba(0,0,0,.35); }
+.ac-card:active { transform: translateY(2px); }
+.ac-card-tag { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja3, #ffb347); }
+.ac-card-titulo { font-family: var(--titulo, "Righteous", system-ui, sans-serif); font-weight: 400; font-size: 21px; }
+.ac-card-texto { font-size: 14px; line-height: 1.45; opacity: .92; }
+.ac-card-cta { align-self: flex-start; margin-top: 6px; padding: 10px 16px; border-radius: 14px; font-weight: 800; background: linear-gradient(180deg, var(--laranja2), var(--laranja)); box-shadow: 0 3px 0 var(--laranjaEsc, #c94a00); }
+.ac-contato { width: 100%; margin-top: 6px; padding: 14px; border-radius: 18px; background: rgba(0,0,0,.25); }
+.ac-contato h2 { margin: 0 0 6px; font-family: var(--titulo, "Righteous", system-ui, sans-serif); font-weight: 400; font-size: 17px; color: var(--laranja3, #ffb347); }
+.ac-contato p { margin: 4px 0; font-size: 15px; }
+.ac-contato a { color: #fff; font-weight: 700; display: inline-block; padding: 8px 4px; }
+@media (prefers-reduced-motion: reduce) { .ac-logo, .ac-barra i { animation: none; } .ac-barra i { width: 100%; } }
