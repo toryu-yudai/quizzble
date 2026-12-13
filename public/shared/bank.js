@@ -362,7 +362,7 @@
     return Q.filter(function (q) { return (!temas || temas.indexOf(q.tema) >= 0) && (!dif || q.dif === dif); });
   }
 
-  var VERSAO = "16"; // subir a cada publicação: cliente com versão diferente recarrega sozinho
+  var VERSAO = "17"; // subir a cada publicação: cliente com versão diferente recarrega sozinho
   var Rapidos = isNode ? require("./modos_rapidos.js") : root.ModosRapidos;
   var OBRAS = Rapidos ? Rapidos.listaObras(Q) : [];
   function geraBandeira(usados, rng) { return Rapidos.geraBandeira(usados, rng || Math.random, shuffle); }

@@ -26,6 +26,24 @@ app.use((req, res, next) => {
   if (o && ORIGENS.includes(o)) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
   next();
 });
+// Endereço antigo (este servidor) -> site estático novo, com a tela de espera em português e o app instalável.
+// Só redireciona navegação de página quando o Host é o antigo; /saude, /socket.io, /v/ e arquivos (js, css, imagens) seguem aqui.
+// Desligar: REDIRECIONAR_PARA="" (ou "off"). Trocar o código: REDIRECIONAR_CODIGO=301.
+const REDIR_PARA = (process.env.REDIRECIONAR_PARA === undefined ? "https://quizzble-jogo.onrender.com" : process.env.REDIRECIONAR_PARA).trim().replace(/\/+$/, "");
+const REDIR_DE = (process.env.REDIRECIONAR_DE || "quizzble.onrender.com").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+const REDIR_COD = process.env.REDIRECIONAR_CODIGO === "301" ? 301 : 302;
+app.use((req, res, next) => {
+  if (!REDIR_PARA || /^(off|nao|não|0)$/i.test(REDIR_PARA) || (req.method !== "GET" && req.method !== "HEAD")) return next();
+  const host = String(req.headers.host || "").split(":")[0].toLowerCase();
+  if (!REDIR_DE.includes(host)) return next();
+  const caminho = req.path;
+  if (/^\/(saude|socket\.io|v)(\/|$)/.test(caminho)) return next();
+  const ultimo = caminho.split("/").pop();
+  const ehPagina = caminho === "/" || caminho === "/index.html" || req.headers["sec-fetch-dest"] === "document" || (!ultimo.includes(".") && String(req.headers.accept || "").includes("text/html"));
+  if (!ehPagina) return next();
+  res.set("Cache-Control", "no-store");
+  res.redirect(REDIR_COD, REDIR_PARA + (caminho === "/index.html" ? "/" : caminho) + req.originalUrl.slice(req.path.length));
+});
 // Sem cache longo: depois de cada publicação o navegador precisa pegar banco/app novos juntos
 // (um bank.js antigo com um servidor novo quebrava o tabuleiro e as perguntas).
 app.use(express.static(path.join(__dirname, "public"), { maxAge: 0, etag: true, setHeaders: (res) => res.setHeader("Cache-Control", "no-cache") }));

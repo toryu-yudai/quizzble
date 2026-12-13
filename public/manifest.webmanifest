@@ -1,1 +1,43 @@
-{"name":"Quizzble","short_name":"Quizzble","start_url":"/","display":"standalone","background_color":"#121830","theme_color":"#121830","icons":[{"src":"/img/quizzble-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/img/quizzble-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "id": "/",
+  "name": "Quizzble",
+  "short_name": "Quizzble",
+  "description": "Jogo de duelos de conhecimento em tabuleiro para até 4 jogadores.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121830",
+  "theme_color": "#121830",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/img/quizzble-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/quizzble-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/quizzble-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/quizzble-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

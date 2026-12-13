@@ -34,6 +34,7 @@
         '<p class="ac-tempo" id="ac-tempo">Conectando…</p>' +
         '<p class="ac-explica">O jogo roda num servidor gratuito que cochila quando fica um tempo sem visitas. Assim que ele acordar, você entra sozinho — não precisa recarregar.</p>' +
         '<div class="ac-demora oculto" id="ac-demora"><p>Está demorando mais que o normal. 😅 O servidor ainda pode estar ligando; continuo tentando por aqui.</p><button type="button" class="ac-btn" id="ac-tentar">Tentar de novo</button></div>' +
+        '<div class="ac-instalar oculto" data-instalar-bloco><button type="button" class="ac-btn" data-instalar>📲 Instalar app</button><p class="ac-dica oculto" data-instalar-dica>No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</p></div>' +
         (o.url ? '<a class="ac-card" href="' + esc(o.url) + '" target="_blank" rel="noopener">' +
           '<span class="ac-card-tag">Enquanto espera, conheça</span>' +
           '<strong class="ac-card-titulo">' + esc(o.titulo || o.nome) + '</strong>' +
@@ -45,6 +46,7 @@
       '</div>';
     document.documentElement.appendChild(el);
     timerTxt = el.querySelector("#ac-tempo");
+    if (window.LAB_INSTALAR) window.LAB_INSTALAR.atualiza();
     el.querySelector("#ac-tentar").onclick = function () { location.reload(); };
   }
 
