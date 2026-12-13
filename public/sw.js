@@ -1,7 +1,7 @@
 /* Service worker do app instalável. Só mexe em arquivos do próprio site estático:
    socket.io, /saude, imagens do servidor e fontes (outros endereços) passam direto, sem cache.
    Para publicar uma versão nova, troque VERSAO abaixo (o cache velho é apagado ao ativar). */
-const VERSAO = "pwa-17";
+const VERSAO = "pwa-18";
 const CACHE = "quizzble-" + VERSAO;
 
 self.addEventListener("install", (e) => {
@@ -12,7 +12,7 @@ self.addEventListener("install", (e) => {
       const r = await fetch("/", { cache: "reload" });
       const html = await r.clone().text();
       await c.put("/", r);
-      const urls = new Set(["/manifest.webmanifest"]);
+      const urls = new Set(["/manifest.json"]);
       const re = /(?:src|href)="([^"#]+)"/g; let m;
       while ((m = re.exec(html))) {
         if (/^([a-z]+:|\/\/)/i.test(m[1])) continue;
